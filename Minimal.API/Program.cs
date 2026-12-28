@@ -1,4 +1,9 @@
 using Carter;
+using Microsoft.EntityFrameworkCore;
+using Minimal.Application.Persistence;
+using Minimal.Application.Repositories;
+using Minimal.Infrastructure;
+using Minimal.Infrastructure.Repositories;
 using Minimal.Application;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +15,11 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddMediatR(x => x.RegisterServicesFromAssembly(typeof(EntryPoint).Assembly));
 builder.Services.AddCarter();
+builder.Services.AddDbContext<MinimalAIDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("MinimalAI")
+        ?? throw new InvalidOperationException("Configure ConnectionStrings:MinimalAI.")));
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IUnitOfWork>(services => services.GetRequiredService<MinimalAIDbContext>());
 
 var app = builder.Build();
 

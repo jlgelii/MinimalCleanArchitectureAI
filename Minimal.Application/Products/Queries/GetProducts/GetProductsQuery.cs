@@ -1,13 +1,19 @@
-﻿
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Minimal.Application.Products.Queries.GetProducts
+namespace Minimal.Application.Products.Queries.GetProducts;
+
+public sealed record GetProductsQuery(
+    int? Page = null,
+    int? PageSize = null,
+    string? Search = null,
+    string? Category = null,
+    string? SortBy = null,
+    string? SortDirection = null) : IRequest<GetProductsResult>;
+
+public abstract record GetProductsResult
 {
-    public record GetProductsQuery() : IRequest<List<GetProductsQueryResponse>>;
-    
+    public sealed record Success(List<GetProductsQueryResponse> Items, int TotalCount, int? Page, int? PageSize)
+        : GetProductsResult;
+
+    public sealed record Invalid(Dictionary<string, string[]> Errors) : GetProductsResult;
 }
