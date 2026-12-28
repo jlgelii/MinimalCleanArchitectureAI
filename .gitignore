@@ -1,0 +1,11 @@
+.vs/
+**/[Bb]in/
+**/[Oo]bj/
+TestResults/
+*.user
+*.suo
+*.pfx
+*.key
+.env
+.env.*
+appsettings.Local.json
