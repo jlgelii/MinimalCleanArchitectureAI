@@ -1,5 +1,6 @@
 ﻿using Carter;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Minimal.Application.Products.Command.DeleteProduct;
 using Minimal.Application.Products.Command.UpdateProduct;
 using Minimal.Application.Products.Command.CreateProduct;
@@ -12,6 +13,19 @@ namespace Minimal.API.Endpoints
 
     public class ProductEndpoint : ICarterModule
     {
+        private static async ValueTask<object?> HandleWriteConflict(
+            EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+        {
+            try
+            {
+                return await next(context);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return Results.Conflict();
+            }
+        }
+
         public void AddRoutes(IEndpointRouteBuilder app)
         {
             app.MapPost("api/product", async (CreateProductCommand command, ISender sender, CancellationToken cancellationToken) =>
@@ -19,7 +33,7 @@ namespace Minimal.API.Endpoints
                 var result = await sender.Send(command, cancellationToken);
                 return result switch
                 {
-                    CreateProductResult.Created created => Results.Created((string?)null, created),
+                    CreateProductResult.Created created => Results.CreatedAtRoute("GetProductById", new { id = created.Id }, created),
                     CreateProductResult.Invalid invalid => Results.ValidationProblem(invalid.Errors),
                     _ => throw new InvalidOperationException("Unexpected product creation result.")
                 };
@@ -42,6 +56,8 @@ namespace Minimal.API.Endpoints
                 };
             })
             .WithName("UpdateProduct")
+            .AddEndpointFilter(HandleWriteConflict)
+            .Produces(StatusCodes.Status409Conflict)
             .Produces(StatusCodes.Status204NoContent)
             .Produces(StatusCodes.Status404NotFound)
             .ProducesValidationProblem();
@@ -58,6 +74,8 @@ namespace Minimal.API.Endpoints
                 };
             })
             .WithName("DeleteProduct")
+            .AddEndpointFilter(HandleWriteConflict)
+            .Produces(StatusCodes.Status409Conflict)
             .Produces(StatusCodes.Status204NoContent)
             .Produces(StatusCodes.Status404NotFound)
             .ProducesValidationProblem();

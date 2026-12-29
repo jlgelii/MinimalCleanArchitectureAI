@@ -348,6 +348,69 @@ public class ProductEndpointTests : IAsyncLifetime
             Assert.True(errors.ContainsKey(field), field);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task StaleWrite_CannotChangeProductAfterConcurrentDelete(bool deleteAgain)
+    {
+        using var client = CreateClient();
+        await using var scope = factory.Services.CreateAsyncScope();
+        var repository = scope.ServiceProvider.GetRequiredService<IProductRepository>();
+        var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+        var product = await repository.GetByIdAsync(1, CancellationToken.None);
+        Assert.NotNull(product);
+
+        using var deletion = await client.DeleteAsync("/api/product/1");
+        Assert.Equal(HttpStatusCode.NoContent, deletion.StatusCode);
+        if (deleteAgain)
+            product.IsDeleted = true;
+        else
+            product.Name = "Stale update";
+
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => unitOfWork.SaveChangesAsync());
+    }
+
+    [Fact]
+    public async Task PostProduct_LocationResolvesToCreatedProduct()
+    {
+        using var client = CreateClient();
+        var request = new { name = "Tea", description = "Green tea", category = "Drinks" };
+
+        using var response = await client.PostAsJsonAsync("/api/product", request);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.NotNull(response.Headers.Location);
+        var created = await response.Content.ReadFromJsonAsync<JsonObject>();
+        var fetched = await client.GetFromJsonAsync<JsonObject>(response.Headers.Location);
+        Assert.True(JsonNode.DeepEquals(created, fetched));
+    }
+
+    private sealed class ConflictingUnitOfWork : IUnitOfWork
+    {
+        public Task<int> SaveChangesAsync(CancellationToken cancellationToken)
+            => throw new DbUpdateConcurrencyException();
+    }
+
+    [Theory]
+    [InlineData("PUT")]
+    [InlineData("DELETE")]
+    public async Task ConcurrentWrite_ReturnsConflict(string method)
+    {
+        await using var conflicting = factory.WithWebHostBuilder(builder =>
+            builder.ConfigureServices(services => services.AddScoped<IUnitOfWork, ConflictingUnitOfWork>()));
+        using var client = conflicting.CreateClient(new() { BaseAddress = new Uri("https://localhost") });
+        await using var scope = conflicting.Services.CreateAsyncScope();
+        var database = scope.ServiceProvider.GetRequiredService<MinimalAIDbContext>();
+        Assert.True(database.Database.IsInMemory());
+        await database.Database.EnsureCreatedAsync();
+
+        using var response = method == "PUT"
+            ? await client.PutAsJsonAsync("/api/product/1", new { name = "Tea", description = "Green tea", category = "Drinks" })
+            : await client.DeleteAsync("/api/product/1");
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+    }
+
     private HttpClient CreateClient() => factory.CreateClient(new()
     {
         BaseAddress = new Uri("https://localhost"),

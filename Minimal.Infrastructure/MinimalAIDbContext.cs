@@ -12,6 +12,7 @@ public sealed class MinimalAIDbContext(DbContextOptions<MinimalAIDbContext> opti
     {
         var product = modelBuilder.Entity<Product>();
         product.ToTable("Product");
+        product.Property(p => p.IsDeleted).IsConcurrencyToken();
         product.HasQueryFilter(p => !p.IsDeleted);
         product.HasData(
             new Product { Id = 1, Name = "Valentino Uomo", Description = "Perfumes", Category = "Perfume" },
