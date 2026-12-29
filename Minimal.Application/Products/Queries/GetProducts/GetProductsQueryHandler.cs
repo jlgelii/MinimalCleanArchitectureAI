@@ -1,33 +1,45 @@
-﻿using MediatR;
-using Minimal.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using MediatR;
+using Minimal.Application.Repositories;
 
-namespace Minimal.Application.Products.Queries.GetProducts
+namespace Minimal.Application.Products.Queries.GetProducts;
+
+public sealed class GetProductsQueryHandler(IProductRepository repository)
+    : IRequestHandler<GetProductsQuery, GetProductsResult>
 {
-    public class GetProductsQueryHandler : IRequestHandler<GetProductsQuery, List<GetProductsQueryResponse>>
+    public async Task<GetProductsResult> Handle(GetProductsQuery request, CancellationToken cancellationToken)
     {
-        private List<Product> products = new List<Product>()
-        {
-            new Product { Id = 1, Name = "Valentino Uomo", Description = "Perfumes", Category = "Perfume" },
-            new Product { Id = 2, Name = "Dior Sauvage", Description = "Perfumes", Category = "Perfume" },
-            new Product { Id = 3, Name = "Clover", Description = "Chips", Category = "Chips" },
-            new Product { Id = 4, Name = "Safeguard", Description = "Bar soap", Category = "Soap" },
-        };
+        cancellationToken.ThrowIfCancellationRequested();
 
+        var paged = request.Page.HasValue || request.PageSize.HasValue;
+        var page = request.Page ?? 1;
+        var pageSize = request.PageSize ?? 20;
+        var sortBy = request.SortBy?.Trim().ToLowerInvariant() ?? "id";
+        var direction = request.SortDirection?.Trim().ToLowerInvariant() ?? "asc";
+        var errors = new Dictionary<string, string[]>();
 
-        public async Task<List<GetProductsQueryResponse>> Handle(GetProductsQuery request, CancellationToken cancellationToken)
-        {
-            return await Task.FromResult(products.Select(p => new GetProductsQueryResponse
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-            })
-            .ToList());
-        }
+        if (page < 1)
+            errors["page"] = ["Page must be positive."];
+        if (pageSize is < 1 or > 100)
+            errors["pageSize"] = ["Page size must be between 1 and 100."];
+        else if (((long)page - 1) * pageSize > int.MaxValue)
+            errors["page"] = ["Page offset is too large."];
+        if (sortBy is not ("id" or "name" or "description" or "category"))
+            errors["sortBy"] = ["Sort by id, name, description, or category."];
+        if (direction is not ("asc" or "desc"))
+            errors["sortDirection"] = ["Sort direction must be asc or desc."];
+
+        var search = request.Search?.Trim();
+        var category = request.Category?.Trim();
+        if (search is { Length: 0 })
+            errors["search"] = ["Search must not be blank."];
+        if (category is { Length: 0 })
+            errors["category"] = ["Category must not be blank."];
+
+        if (errors.Count > 0)
+            return new GetProductsResult.Invalid(errors);
+
+        var query = new GetProductsQuery(paged ? page : null, paged ? pageSize : null,
+            search, category, sortBy, direction);
+        return await repository.GetProductsAsync(query, cancellationToken);
     }
 }

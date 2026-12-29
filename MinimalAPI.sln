@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplication1", "WebAppli
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Minimal.API.Tests", "Minimal.API.Tests\Minimal.API.Tests.csproj", "{1397E61F-7726-4311-B081-94CD53B37D4B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Minimal.Infrastructure", "Minimal.Infrastructure\Minimal.Infrastructure.csproj", "{5BF752B8-E550-473A-8C3B-399F4F94434A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,10 @@ Global
 		{1397E61F-7726-4311-B081-94CD53B37D4B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1397E61F-7726-4311-B081-94CD53B37D4B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1397E61F-7726-4311-B081-94CD53B37D4B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5BF752B8-E550-473A-8C3B-399F4F94434A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5BF752B8-E550-473A-8C3B-399F4F94434A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5BF752B8-E550-473A-8C3B-399F4F94434A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5BF752B8-E550-473A-8C3B-399F4F94434A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -49,6 +55,7 @@ Global
 		{2E2EABFC-A9F0-44A6-BC2A-E9CFC6A1CC63} = {FFC21115-9B29-4536-9AE5-09A2D9B69134}
 		{C012B400-099D-47B2-999F-C2D01DFE8506} = {FFC21115-9B29-4536-9AE5-09A2D9B69134}
 		{716BFC34-0ED3-499C-AB14-BDB5E6A80D1A} = {FFC21115-9B29-4536-9AE5-09A2D9B69134}
+		{5BF752B8-E550-473A-8C3B-399F4F94434A} = {FFC21115-9B29-4536-9AE5-09A2D9B69134}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {B3FF74BD-647D-49B2-9EAC-B4BA17025328}

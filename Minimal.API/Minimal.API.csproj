@@ -7,12 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" PrivateAssets="all" />
     <PackageReference Include="Carter" Version="6.1.1" />
     <PackageReference Include="MediatR" Version="12.1.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Minimal.Infrastructure\Minimal.Infrastructure.csproj" />
     <ProjectReference Include="..\Minimal.Application\Minimal.Application.csproj" />
   </ItemGroup>
 
