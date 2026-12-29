@@ -2,7 +2,7 @@ using Minimal.Application.Products.Command.UpdateProduct;
 using Minimal.Domain.Entities;
 using Xunit;
 
-namespace Minimal.API.Tests;
+namespace Minimal.API.Tests.Products.Commands;
 
 public class UpdateProductCommandTests
 {

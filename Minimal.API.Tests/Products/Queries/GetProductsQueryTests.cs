@@ -1,7 +1,7 @@
 using Minimal.Application.Products.Queries.GetProducts;
 using Xunit;
 
-namespace Minimal.API.Tests;
+namespace Minimal.API.Tests.Products.Queries;
 
 public class GetProductsQueryTests
 {

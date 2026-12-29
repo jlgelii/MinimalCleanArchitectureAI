@@ -1,7 +1,7 @@
 using Minimal.Application.Products.Command.CreateProduct;
 using Xunit;
 
-namespace Minimal.API.Tests;
+namespace Minimal.API.Tests.Products.Commands;
 
 public class CreateProductCommandTests
 {

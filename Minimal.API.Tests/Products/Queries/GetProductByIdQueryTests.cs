@@ -2,7 +2,7 @@ using Minimal.Application.Products.Queries.GetProductById;
 using Minimal.Domain.Entities;
 using Xunit;
 
-namespace Minimal.API.Tests;
+namespace Minimal.API.Tests.Products.Queries;
 
 public class GetProductByIdQueryTests
 {

@@ -3,7 +3,7 @@ using Minimal.Application.Products.Queries.GetProducts;
 using Minimal.Application.Repositories;
 using Minimal.Domain.Entities;
 
-namespace Minimal.API.Tests;
+namespace Minimal.API.Tests.Products;
 
 internal sealed class ProductStore : IProductRepository, IUnitOfWork
 {
