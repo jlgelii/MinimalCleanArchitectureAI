@@ -3,19 +3,21 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.33530.505
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Minimal.API", "Minimal.API\Minimal.API.csproj", "{2E2EABFC-A9F0-44A6-BC2A-E9CFC6A1CC63}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Minimal.API", "src\Minimal.API\Minimal.API.csproj", "{2E2EABFC-A9F0-44A6-BC2A-E9CFC6A1CC63}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FFC21115-9B29-4536-9AE5-09A2D9B69134}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Minimal.Domain", "Minimal.Domain\Minimal.Domain.csproj", "{C012B400-099D-47B2-999F-C2D01DFE8506}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Minimal.Domain", "src\Minimal.Domain\Minimal.Domain.csproj", "{C012B400-099D-47B2-999F-C2D01DFE8506}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Minimal.Application", "Minimal.Application\Minimal.Application.csproj", "{716BFC34-0ED3-499C-AB14-BDB5E6A80D1A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Minimal.Application", "src\Minimal.Application\Minimal.Application.csproj", "{716BFC34-0ED3-499C-AB14-BDB5E6A80D1A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplication1", "WebApplication1\WebApplication1.csproj", "{6EA2CD2C-C024-4649-A4FA-A976C670E857}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9EB0A847-9736-4387-9EEF-43D396DBFD6B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Minimal.API.Tests", "Minimal.API.Tests\Minimal.API.Tests.csproj", "{1397E61F-7726-4311-B081-94CD53B37D4B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Minimal.UnitTests", "tests\Minimal.UnitTests\Minimal.UnitTests.csproj", "{4EB9EE56-E0E1-45E8-97CC-203183BC3FE2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Minimal.Infrastructure", "Minimal.Infrastructure\Minimal.Infrastructure.csproj", "{5BF752B8-E550-473A-8C3B-399F4F94434A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Minimal.IntegrationTests", "tests\Minimal.IntegrationTests\Minimal.IntegrationTests.csproj", "{1397E61F-7726-4311-B081-94CD53B37D4B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Minimal.Infrastructure", "src\Minimal.Infrastructure\Minimal.Infrastructure.csproj", "{5BF752B8-E550-473A-8C3B-399F4F94434A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,14 +37,14 @@ Global
 		{716BFC34-0ED3-499C-AB14-BDB5E6A80D1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{716BFC34-0ED3-499C-AB14-BDB5E6A80D1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{716BFC34-0ED3-499C-AB14-BDB5E6A80D1A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6EA2CD2C-C024-4649-A4FA-A976C670E857}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6EA2CD2C-C024-4649-A4FA-A976C670E857}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6EA2CD2C-C024-4649-A4FA-A976C670E857}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6EA2CD2C-C024-4649-A4FA-A976C670E857}.Release|Any CPU.Build.0 = Release|Any CPU
 		{1397E61F-7726-4311-B081-94CD53B37D4B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1397E61F-7726-4311-B081-94CD53B37D4B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1397E61F-7726-4311-B081-94CD53B37D4B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1397E61F-7726-4311-B081-94CD53B37D4B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4EB9EE56-E0E1-45E8-97CC-203183BC3FE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4EB9EE56-E0E1-45E8-97CC-203183BC3FE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4EB9EE56-E0E1-45E8-97CC-203183BC3FE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4EB9EE56-E0E1-45E8-97CC-203183BC3FE2}.Release|Any CPU.Build.0 = Release|Any CPU
 		{5BF752B8-E550-473A-8C3B-399F4F94434A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{5BF752B8-E550-473A-8C3B-399F4F94434A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5BF752B8-E550-473A-8C3B-399F4F94434A}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -52,6 +54,8 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{4EB9EE56-E0E1-45E8-97CC-203183BC3FE2} = {9EB0A847-9736-4387-9EEF-43D396DBFD6B}
+		{1397E61F-7726-4311-B081-94CD53B37D4B} = {9EB0A847-9736-4387-9EEF-43D396DBFD6B}
 		{2E2EABFC-A9F0-44A6-BC2A-E9CFC6A1CC63} = {FFC21115-9B29-4536-9AE5-09A2D9B69134}
 		{C012B400-099D-47B2-999F-C2D01DFE8506} = {FFC21115-9B29-4536-9AE5-09A2D9B69134}
 		{716BFC34-0ED3-499C-AB14-BDB5E6A80D1A} = {FFC21115-9B29-4536-9AE5-09A2D9B69134}
